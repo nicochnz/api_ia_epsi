@@ -7,7 +7,7 @@ def main():
     args = parser.parse_args()
 
     texte = transcrire_audio(args.audio)
-    print("\n📝 Transcription :")
+    print("\n Transcription :")
     print(texte)
 
 if __name__ == "__main__":

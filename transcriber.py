@@ -1,10 +1,12 @@
-import azure.cognitiveservices.speech as speechsdk
 import os
+import sys
 from dotenv import load_dotenv
 
 load_dotenv()
 
 def transcrire_audio(chemin_fichier: str) -> str:
+    import azure.cognitiveservices.speech as speechsdk  # lazy import to avoid stdout pollution
+
     speech_key = os.getenv("AZURE_SPEECH_KEY")
     speech_region = os.getenv("AZURE_SPEECH_REGION")
 
@@ -21,7 +23,7 @@ def transcrire_audio(chemin_fichier: str) -> str:
         audio_config=audio_config
     )
 
-    print("⏳ Transcription en cours...")
+    print("Transcription en cours...", file=sys.stderr)
     result = recognizer.recognize_once_async().get()
 
     if result.reason == speechsdk.ResultReason.RecognizedSpeech:
